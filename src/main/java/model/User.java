@@ -1,7 +1,7 @@
 public class User{
     private String userID;
     private String userEmail;
-    private String userPassword;
+    private String passwordHash ;
 
     public User(){
 
@@ -21,11 +21,8 @@ public class User{
     public String getUserEmail(){
         return userEmail;
     }
-    public void setUserPassword(String pw){
-        this.userPassword=pw;
+    public void setpasswordHash (String pw){
+        this.passwordHash =pw;
     }
 
-    public String getUserPassword(){
-        return userPassword;
-    }
 }
