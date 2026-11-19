@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>登入 · 物流運輸系統</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b4677'/%3E%3Cpath%20d='M8%2012h9v8H8zM17%2015h4l3%203v2h-7z'%20fill='%23fff'/%3E%3Ccircle%20cx='12'%20cy='22'%20r='2'%20fill='%23fff'/%3E%3Ccircle%20cx='21'%20cy='22'%20r='2'%20fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-ctx="" data-page="login">
+<div class="auth-body">
+
+    <main class="auth-main">
+        <div class="auth-card">
+
+            <a class="auth-brand" href="login.html">
+                <span class="brand-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9.5 12 4l9 5.5v9L12 21l-9-2.5v-9Z"></path>
+                        <path d="M3 9.5 12 15l9-5.5M12 15v6"></path>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>Placeholder</strong>
+                    <span>WMS Console</span>
+                </span>
+            </a>
+
+            <h2>登入</h2>
+            <p class="lead">請先選擇身分再輸入帳號密碼，登入後會直接帶你到對應的作業頁面。顧客不需登入，可直接在下方輸入貨件單號查詢。</p>
+
+            <!-- 與後端串接：表單會 POST 到 /login（欄位 role / account / password）。
+                 目前由 js/login.js 依身分先跳頁，方便示範；
+                 要交給後端驗證時，在 form 加 data-demo-redirect="off" 即可。 -->
+            <form method="post" action="/login" id="loginForm" data-validate>
+
+                <div class="field">
+                    <label>登入身分 <span class="req">*</span></label>
+                    <div class="role-pick">
+                        <label>
+                            <input type="radio" name="role" value="A" checked>
+                            <span>
+                                <strong>商品供應商</strong>
+                                <small>建立貨件、查看我的貨件</small>
+                            </span>
+                        </label>
+                        <label>
+                            <input type="radio" name="role" value="B">
+                            <span>
+                                <strong>中央運輸</strong>
+                                <small>收貨、分揀、批次出車</small>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="account">帳號 <span class="req">*</span></label>
+                    <input class="input" id="account" name="account" type="text" required autocomplete="username" autofocus placeholder="例：STF-1024 或你公司的電郵">
+                </div>
+
+                <div class="field">
+                    <label for="password">密碼 <span class="req">*</span></label>
+                    <input class="input" id="password" name="password" type="password" required autocomplete="current-password" placeholder="請輸入密碼">
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-primary" type="submit">登入系統</button>
+                </div>
+            </form>
+
+            <p class="alt"><a href="forgot-password.html">忘記密碼？</a></p>
+
+            <!-- 顧客區：免登入，直接輸入貨件單號查詢 -->
+            <section class="guest-box">
+                <h3>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path>
+                    </svg>
+                    顧客查詢（免登入）
+                </h3>
+                <p>不需帳號密碼，輸入貨件單號即可查看派送狀態，並可於送達後線上簽收。</p>
+                <form method="get" action="track.html" class="row">
+                    <input class="input" name="no" type="text" placeholder="例：HK202611170001" aria-label="貨件單號">
+                    <button class="btn btn-primary" type="submit">查詢</button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+</div>
+<script src="js/login.js"></script>
+</body>
+</html>

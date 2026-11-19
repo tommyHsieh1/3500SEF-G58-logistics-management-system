@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>營運儀表板 · 物流運輸系統</title>
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b4677'/%3E%3Cpath%20d='M8%2012h9v8H8zM17%2015h4l3%203v2h-7z'%20fill='%23fff'/%3E%3Ccircle%20cx='12'%20cy='22'%20r='2'%20fill='%23fff'/%3E%3Ccircle%20cx='21'%20cy='22'%20r='2'%20fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-ctx="" data-base="../" data-page="dashboard" data-role="B">
+<div class="shell">
+    <aside class="sidebar" data-sidebar></aside>
+<div class="main">
+        <header class="topbar">
+            <button class="btn btn-sm menu-btn" type="button" data-nav-toggle aria-label="開啟導覽">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <nav class="crumbs" aria-label="麵包屑">
+                <a href="dashboard.html">倉儲控制台</a>
+                <span class="sep">/</span>
+                <strong>營運儀表板</strong>
+                    </nav>
+
+            <div class="topbar-right">
+                <span class="chip"><span class="dot"></span> 倉儲中心</span>
+                <span class="chip"><span class="clock" data-now>--</span></span>
+            </div>
+        </header>
+
+        <div class="page">
+            <div class="page-head">
+    <div>
+        <h1>營運儀表板</h1>
+        <p class="sub">倉儲中心即時概況：各狀態貨件量、今日作業量與待處理異常。</p>
+    </div>
+    <div class="actions">
+        <a class="btn" href="inbound.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 5v6h-6"></path>
+            </svg>
+            重新整理
+        </a>
+        <a class="btn btn-primary" href="receive.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4v8m0 0 3-3m-3 3-3-3"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>
+            </svg>
+            開始收貨
+        </a>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <div class="stat accent-amber">
+            <div class="label">
+<span class="dot"></span> 待收貨</div>
+            <div class="num">0</div>
+            <div class="foot">
+                等待倉庫收件</div>
+        </div>
+    <div class="stat accent-blue">
+            <div class="label">
+<span class="dot"></span> 已收貨</div>
+            <div class="num">0</div>
+            <div class="foot">
+                已收貨，待分揀</div>
+        </div>
+    <div class="stat accent-violet">
+            <div class="label">
+<span class="dot"></span> 已分揀</div>
+            <div class="num">0</div>
+            <div class="foot">
+                已分揀，待出車</div>
+        </div>
+    <div class="stat accent-cyan">
+            <div class="label">
+<span class="dot"></span> 派送中</div>
+            <div class="num">0</div>
+            <div class="foot">
+                派送中</div>
+        </div>
+    <div class="stat accent-green">
+            <div class="label">
+<span class="dot"></span> 已送達</div>
+            <div class="num">0</div>
+            <div class="foot">
+                已簽收完成</div>
+        </div>
+    <div class="stat accent-red">
+            <div class="label">
+<span class="dot"></span> 異常</div>
+            <div class="num">0</div>
+            <div class="foot">
+                需要人工處理</div>
+        </div>
+    <div class="stat accent-slate">
+            <div class="label">
+<span class="dot"></span> 已退回</div>
+            <div class="num">0</div>
+            <div class="foot">
+                需要人工處理</div>
+        </div>
+    </div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-head">
+            <h2>貨件狀態分布</h2>
+            <span class="hint">共 <strong>0</strong> 件在系統中</span>
+            <div class="right">
+                <span class="chip"><span class="dot"></span> 即時</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="bars">
+                        <div class="bar-row c-amber">
+                                <span class="bl">待收貨</span>
+                                <span class="bt">
+                                    <span class="bf" style="width:0%"></span>
+                                </span>
+                                <span class="bv">0</span>
+                            </div>
+                        <div class="bar-row c-blue">
+                                <span class="bl">已收貨</span>
+                                <span class="bt">
+                                    <span class="bf" style="width:0%"></span>
+                                </span>
+                                <span class="bv">0</span>
+                            </div>
+                        <div class="bar-row c-violet">
+                                <span class="bl">已分揀</span>
+                                <span class="bt">
+                                    <span class="bf" style="width:0%"></span>
+                                </span>
+                                <span class="bv">0</span>
+                            </div>
+                        <div class="bar-row c-cyan">
+                                <span class="bl">派送中</span>
+                                <span class="bt">
+                                    <span class="bf" style="width:0%"></span>
+                                </span>
+                                <span class="bv">0</span>
+                            </div>
+                        <div class="bar-row c-green">
+                                <span class="bl">已送達</span>
+                                <span class="bt">
+                                    <span class="bf" style="width:0%"></span>
+                                </span>
+                                <span class="bv">0</span>
+                            </div>
+                        <div class="bar-row c-red">
+                                <span class="bl">異常</span>
+                                <span class="bt">
+                                    <span class="bf" style="width:0%"></span>
+                                </span>
+                                <span class="bv">0</span>
+                            </div>
+                        <div class="bar-row c-slate">
+                                <span class="bl">已退回</span>
+                                <span class="bt">
+                                    <span class="bf" style="width:0%"></span>
+                                </span>
+                                <span class="bv">0</span>
+                            </div>
+                        </div>
+                    </div>
+    </div>
+
+    <div>
+        <div class="card">
+            <div class="card-head">
+                <h2>今日作業</h2>
+                <span class="hint" data-now>--</span>
+            </div>
+            <div class="card-body">
+                <div class="form-grid" style="gap:14px">
+                    <div class="stat" style="box-shadow:none">
+                        <div class="label">
+<span class="dot" style="background:#1b4677"></span> 今日收貨</div>
+                        <div class="num">0<small>件</small>
+</div>
+                        <div class="foot">掃描／收貨完成的貨件</div>
+                    </div>
+                    <div class="stat" style="box-shadow:none">
+                        <div class="label">
+<span class="dot" style="background:#1f6f9c"></span> 今日出車</div>
+                        <div class="num">0<small>批</small>
+</div>
+                        <div class="foot">已轉為派送中的批次</div>
+                    </div>
+                    <div class="stat" style="box-shadow:none;grid-column:span 2">
+                        <div class="label">
+<span class="dot" style="background:#ef4444"></span> 待處理異常</div>
+                        <div class="num">0<small>件</small>
+</div>
+                        <div class="foot">含破損、地址錯誤、無人簽收等，需盡快登記處理</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-foot">
+                <a class="btn btn-sm" href="batch.html">前往批次管理</a>
+                <a class="btn btn-sm btn-ghost" href="exception.html">登記異常</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <h2>進行中的批次</h2>
+                <div class="right"><a class="btn btn-sm btn-ghost" href="batch.html">全部</a></div>
+            </div>
+            <div class="card-body tight">
+                <table class="table">
+                            <tbody>
+                            <tr><td colspan="3" class="center muted small" style="padding:26px">尚無資料</td></tr></tbody>
+                        </table>
+                    </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-head">
+        <h2>最新異常紀錄</h2>
+        <span class="hint">最近 5 筆</span>
+        <div class="right"><a class="btn btn-sm btn-ghost" href="exception.html">查看全部</a></div>
+    </div>
+    <div class="card-body flush">
+        <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>通報時間</th>
+                            <th>貨件單號</th>
+                            <th>異常類型</th>
+                            <th>說明</th>
+                            <th>通報人</th>
+                            <th>處理狀態</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr><td colspan="6" class="center muted small" style="padding:26px">尚無資料</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+</div>
+
+</div>
+</div>
+</div>
+<div class="toast-stack" aria-live="polite"></div>
+<script src="../js/layout.js"></script>
+</body>
+</html>

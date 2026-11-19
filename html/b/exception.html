@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>異常登記 · 物流運輸系統</title>
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b4677'/%3E%3Cpath%20d='M8%2012h9v8H8zM17%2015h4l3%203v2h-7z'%20fill='%23fff'/%3E%3Ccircle%20cx='12'%20cy='22'%20r='2'%20fill='%23fff'/%3E%3Ccircle%20cx='21'%20cy='22'%20r='2'%20fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-ctx="" data-base="../" data-page="exception" data-role="B">
+<div class="shell">
+    <aside class="sidebar" data-sidebar></aside>
+<div class="main">
+        <header class="topbar">
+            <button class="btn btn-sm menu-btn" type="button" data-nav-toggle aria-label="開啟導覽">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <nav class="crumbs" aria-label="麵包屑">
+                <a href="dashboard.html">倉儲控制台</a>
+                <span class="sep">/</span>
+                <strong>異常登記</strong>
+                    </nav>
+
+            <div class="topbar-right">
+                <span class="chip"><span class="dot"></span> 倉儲中心</span>
+                <span class="chip"><span class="clock" data-now>--</span></span>
+            </div>
+        </header>
+
+        <div class="page">
+            <div class="page-head">
+    <div>
+        <h1>異常登記</h1>
+        <p class="sub">貨件在收貨、分揀或派送過程中發生破損、遺失、地址錯誤等狀況時，在此留下紀錄，供客服與主管追蹤。</p>
+    </div>
+    <div class="actions">
+        <span class="chip">
+            <span class="dot" style="background:#ef4444"></span>
+            待處理 <strong>0</strong> 件
+        </span>
+        <a class="btn" href="../forgot-password.html">帳號問題？</a>
+    </div>
+</div>
+
+<div class="grid-2">
+    <div class="card">
+        <div class="card-head">
+            <h2>新增異常紀錄</h2>
+            <span class="hint">填寫後會通知客服</span>
+        </div>
+        <form class="card-body" method="post" action="/b/exception" enctype="multipart/form-data" data-validate>
+            <input type="hidden" name="action" value="CREATE">
+
+            <div class="form-grid">
+                <div class="field span-2">
+                    <label for="exTrackingNo">貨件單號 <span class="req">*</span></label>
+                    <div class="input-group">
+                        <input class="input mono" id="exTrackingNo" name="trackingNo" required maxlength="32" placeholder="例：HK20261117001" autocomplete="off">
+                        <button class="btn" type="button" id="lookupShipmentBtn">查詢</button>
+                    </div>
+                    <span class="help" id="exLookupHint">可先輸入單號查詢收件人，或直接填寫由客服核對。</span>
+                </div>
+
+                <div class="field">
+                    <label for="exType">異常類型 <span class="req">*</span></label>
+                    <select class="select" id="exType" name="type" required>
+                        <option value="">請選擇</option>
+                        <option value="DAMAGED">外箱破損</option>
+                        <option value="LOST">貨件遺失</option>
+                        <option value="WRONG_ADDRESS">地址錯誤</option>
+                        <option value="NO_RECIPIENT">無人簽收</option>
+                        <option value="REFUSED">收件人拒收</option>
+                        <option value="OTHER">其他</option>
+                        </select>
+                </div>
+
+                <div class="field">
+                    <label for="exStage">發生階段 <span class="req">*</span></label>
+                    <select class="select" id="exStage" name="stage" required>
+                        <option value="">請選擇</option>
+                        <option value="RECEIVE">收貨</option>
+                        <option value="SORT">分揀</option>
+                        <option value="TRANSIT">派送</option>
+                        <option value="OTHER">其他</option>
+                    </select>
+                </div>
+
+                <div class="field span-2">
+                    <label for="exReceiver">收件人（自動帶入，可修改）</label>
+                    <input class="input" id="exReceiver" name="receiver" maxlength="60" placeholder="—">
+                </div>
+
+                <div class="field span-2">
+                    <label for="exDesc">異常描述 <span class="req">*</span></label>
+                    <textarea class="textarea" id="exDesc" name="description" required maxlength="500" rows="4" placeholder="請描述實際狀況，例如：外箱右下角撞擊凹陷，內包裝尚未拆封，已拍照留存。"></textarea>
+                    <span class="help">最多 500 字，請避免填寫與貨件無關的內容。</span>
+                </div>
+
+                <div class="field">
+                    <label for="exResolution">建議處理方式</label>
+                    <select class="select" id="exResolution" name="resolution">
+                        <option value="REPACK">重新包裝</option>
+                        <option value="REDELIVER">安排重新派送</option>
+                        <option value="RETURN">退回寄件人</option>
+                        <option value="CLAIM">進入理賠流程</option>
+                        <option value="PENDING">待客服確認</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="exPhoto">現場照片</label>
+                    <input class="input" id="exPhoto" name="photo" type="file" accept="image/*" style="padding:7px 10px;height:auto">
+                    <span class="help">選填，限 JPG / PNG，單檔 5MB 內。</span>
+                </div>
+            </div>
+
+            <div class="form-actions mt-16">
+                <button class="btn btn-primary" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                    送出異常登記
+                </button>
+                <span class="muted small">送出後狀態為「待處理」，由客服接手。</span>
+            </div>
+        </form>
+    </div>
+
+    <div>
+        <div class="card">
+            <div class="card-head"><h2>處理原則</h2></div>
+            <div class="card-body">
+                <ul class="timeline">
+                    <li class="is-done">
+                        <div class="t-title">1. 先拍照、再移動</div>
+                        <div class="t-time">保持外包裝原狀，拍攝整體與受損部位各一張。</div>
+                    </li>
+                    <li class="is-done">
+                        <div class="t-title">2. 登記異常並標記階段</div>
+                        <div class="t-time">收貨、分揀、派送三個階段分開統計，方便找出問題環節。</div>
+                    </li>
+                    <li class="is-current">
+                        <div class="t-title">3. 不要自行改狀態</div>
+                        <div class="t-time">貨件狀態由流程自動推進；異常請走異常單，避免時間軸錯亂。</div>
+                    </li>
+                    <li>
+                        <div class="t-title">4. 貴重／冷藏品優先</div>
+                        <div class="t-time">此類異常需立即通知主管與客服，必要時啟動理賠。</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="card-foot">
+                <span class="muted small">異常編號由後端產生，格式建議 <code>EX + yyyyMMdd + 序號</code>。</span>
+            </div>
+        </div>
+
+        </div>
+</div>
+
+<div class="card">
+    <div class="card-head">
+        <h2>異常紀錄</h2>
+        <span class="hint">最近 50 筆</span>
+        <div class="right">
+            <span class="chip"><span class="dot" style="background:#f59e0b"></span> 待處理 0</span>
+        </div>
+    </div>
+    <div class="card-body flush">
+        <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>異常編號</th>
+                            <th>通報時間</th>
+                            <th>貨件單號</th>
+                            <th>類型 / 階段</th>
+                            <th>說明</th>
+                            <th>處理方式</th>
+                            <th>狀態</th>
+                            <th>通報人</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr><td colspan="8" class="center muted small" style="padding:26px">尚無資料</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+</div>
+
+</div>
+</div>
+</div>
+<div class="toast-stack" aria-live="polite"></div>
+<script src="../js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>建立貨件 · 物流運輸系統</title>
+    <link rel="stylesheet" href="../css/app.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%231b4677'/%3E%3Cpath%20d='M8%2012h9v8H8zM17%2015h4l3%203v2h-7z'%20fill='%23fff'/%3E%3Ccircle%20cx='12'%20cy='22'%20r='2'%20fill='%23fff'/%3E%3Ccircle%20cx='21'%20cy='22'%20r='2'%20fill='%23fff'/%3E%3C/svg%3E">
+</head>
+<body data-ctx="" data-base="../" data-page="createCargo" data-role="A">
+<div class="shell">
+    <aside class="sidebar" data-sidebar></aside>
+<div class="main">
+        <header class="topbar">
+            <button class="btn btn-sm menu-btn" type="button" data-nav-toggle aria-label="開啟導覽">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <nav class="crumbs" aria-label="麵包屑">
+                <a href="senderList.html">供應商控制台</a>
+                <span class="sep">/</span>
+                <a href="senderList.html">我的貨件列表</a>
+                <span class="sep">/</span>
+                <strong>建立貨件</strong>
+            </nav>
+
+            <div class="topbar-right">
+                <span class="chip"><span class="dot"></span> 商品供應商</span>
+                <span class="chip"><span class="clock" data-now>--</span></span>
+            </div>
+        </header>
+
+        <div class="page">
+            <div class="page-head">
+                <div>
+                    <h1>建立貨件</h1>
+                    <p class="sub">填寫收件人與派送資訊後送出，系統會產生貨件單號並進入「待收貨」，等待中央運輸收貨。</p>
+                </div>
+                <div class="actions">
+                    <a class="btn" href="senderList.html">返回貨件列表</a>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-head">
+                        <h2>貨件資料</h2>
+                        <span class="hint">＊ 為必填</span>
+                    </div>
+                    <div class="card-body">
+                        <!-- 後端：POST /cargo/create -->
+                        <form method="post" action="/cargo/create" data-validate>
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="receiverName">收件人姓名 <span class="req">*</span></label>
+                                    <input class="input" id="receiverName" name="receiverName" type="text" required placeholder="例：陳大文">
+                                </div>
+                                <div class="field">
+                                    <label for="receiverPhone">收件人電話 <span class="req">*</span></label>
+                                    <input class="input" id="receiverPhone" name="receiverPhone" type="tel" required placeholder="例：9123 4567">
+                                </div>
+                                <div class="field">
+                                    <label for="destCity">派送區域 <span class="req">*</span></label>
+                                    <select class="select" id="destCity" name="destCity" required>
+                                        <option value="">請選擇</option>
+                                        <optgroup label="香港島">
+                                            <option value="中環">中環</option>
+                                            <option value="銅鑼灣">銅鑼灣</option>
+                                            <option value="北角">北角</option>
+                                            <option value="香港仔">香港仔</option>
+                                        </optgroup>
+                                        <optgroup label="九龍">
+                                            <option value="尖沙咀">尖沙咀</option>
+                                            <option value="旺角">旺角</option>
+                                            <option value="深水埗">深水埗</option>
+                                            <option value="觀塘">觀塘</option>
+                                            <option value="九龍城">九龍城</option>
+                                        </optgroup>
+                                        <optgroup label="新界">
+                                            <option value="荃灣">荃灣</option>
+                                            <option value="沙田">沙田</option>
+                                            <option value="屯門">屯門</option>
+                                            <option value="元朗">元朗</option>
+                                            <option value="大埔">大埔</option>
+                                            <option value="將軍澳">將軍澳</option>
+                                        </optgroup>
+                                        <optgroup label="離島">
+                                            <option value="東涌">東涌</option>
+                                            <option value="其他">其他</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label for="address">派送地址 <span class="req">*</span></label>
+                                    <input class="input" id="address" name="address" type="text" required placeholder="例：九龍旺角彌敦道 700 號 12 樓 3 室">
+                                </div>
+                                <div class="field">
+                                    <label for="pieces">件數 <span class="req">*</span></label>
+                                    <input class="input" id="pieces" name="pieces" type="number" min="1" step="1" value="1" required>
+                                </div>
+                                <div class="field">
+                                    <label for="weightKg">重量（公斤）</label>
+                                    <input class="input" id="weightKg" name="weightKg" type="number" min="0" step="0.1" placeholder="例：2.5">
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label for="note">備註</label>
+                                <textarea class="textarea" id="note" name="note" rows="3" placeholder="選填，例如：易碎品、請先電話聯絡、指定時段派送"></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button class="btn btn-primary" type="submit">送出並建立貨件</button>
+                                <a class="btn" href="senderList.html">取消</a>
+                                <span class="muted small">送出後狀態為「待收貨」，收貨後才可進入分揀。</span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head"><h2>填寫提醒</h2></div>
+                    <div class="card-body">
+                        <ul class="list-plain">
+                            <li><strong>派送區域</strong>會決定貨件由哪個轉運中心收貨與分揀，請選實際派送地。</li>
+                            <li><strong>件數</strong>是同一張單號下的包裹數量，收貨時會與實際清點比對。</li>
+                            <li><strong>地址</strong>請填到街道、門牌、樓層及室號；只填路名容易造成派送失敗。</li>
+                            <li>貨件一旦進入「已收貨」，資料就無法由供應商修改，需聯絡客服處理。</li>
+                        </ul>
+
+                        <div class="callout tip" style="margin-top:16px">
+                            <strong>單號由後端產生</strong>
+                            <p class="small" style="margin:6px 0 0">
+                                建立成功後由後端回寫並導向貨件列表，單號規則請見後端實作（例：HK + 日期 + 序號）。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="../js/layout.js"></script>
+</body>
+</html>
