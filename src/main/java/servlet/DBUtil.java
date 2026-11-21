@@ -1,0 +1,21 @@
+package servlet;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class DBUtil {
+    public static Connection getConnection()
+        throws Exception {
+            String dbname = System.getenv("DB_NAME");
+            String dbuser = System.getenv("DB_USER");
+            String dbpassword = System.getenv("DB_PASSWORD");
+
+        Class.forName(
+            "com.mysql.cj.jdbc.Driver");
+
+        return DriverManager.getConnection(
+            dbname,
+            dbuser,
+            dbpassword);
+    }
+}
