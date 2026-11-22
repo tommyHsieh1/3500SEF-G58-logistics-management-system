@@ -1,5 +1,4 @@
 package servlet;
-
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -13,6 +12,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import model.User;
+
 @WebServlet("/login")
 public class Login extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
@@ -24,11 +25,15 @@ public class Login extends HttpServlet {
             ps.setString(1, user);
             ps.setString(2, password);
             ResultSet rs = ps.executeQuery();
-            if(rs.next()){
+            if (rs.next()) {
+                User userBean = new User();
+                userBean.setUserID(rs.getString("UserName"));
+
                 HttpSession session = request.getSession();
-                session.setAttribute("user", user);
+                session.setAttribute("userBean", userBean);
+
                 response.sendRedirect("index.jsp");
-            } else{
+            }else{
                 request.setAttribute("msg", "login Failed");
                 RequestDispatcher rd =
                     request.getRequestDispatcher("login.jsp");
