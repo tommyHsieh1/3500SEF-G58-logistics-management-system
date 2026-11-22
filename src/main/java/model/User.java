@@ -1,22 +1,24 @@
 package model;
 
-public class User{
+public class User {
     private String userID;
-    private String passwordHash ;
+    private String passwordHash;
 
-    public User(){
+    public User() {}
 
-    }
-
-    public void setUserID(String id){
-        this.userID=id;
-    }
-
-    public String getUserID(){
+    public String getUserID() {
         return userID;
     }
-    public void setpasswordHash (String pw){
-        this.passwordHash =pw;
+
+    public void setUserID(String userID) {
+        this.userID = userID;
     }
 
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
 }
