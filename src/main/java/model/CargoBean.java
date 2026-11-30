@@ -15,6 +15,7 @@ public class CargoBean{
     private String note;
     private LocalDateTime createdAt;
     private String status;
+    private String senderName;
 
     public CargoBean() {
     }
@@ -97,5 +98,13 @@ public class CargoBean{
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getSenderName() {
+        return senderName;
+    }
+
+    public void setSenderName(String senderName) {
+        this.senderName = senderName;
     }
 }
