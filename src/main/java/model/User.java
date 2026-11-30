@@ -3,6 +3,7 @@ package model;
 public class User {
     private String userID;
     private String passwordHash;
+    private String role;
 
     public User() {}
 
@@ -20,5 +21,13 @@ public class User {
 
     public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }
