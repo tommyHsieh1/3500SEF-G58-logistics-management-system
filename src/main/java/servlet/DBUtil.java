@@ -14,7 +14,7 @@ public class DBUtil {
             "com.mysql.cj.jdbc.Driver");
 
         return DriverManager.getConnection(
-            dbname,
+            dbname + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
             dbuser,
             dbpassword);
     }

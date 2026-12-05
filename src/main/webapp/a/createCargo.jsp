@@ -19,9 +19,9 @@
             </button>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="senderList.html">Supplier Console</a>
+                <a href="senderList.jsp">Supplier Console</a>
                 <span class="sep">/</span>
-                <a href="senderList.html">My shipments</a>
+                <a href="senderList.jsp">My shipments</a>
                 <span class="sep">/</span>
                 <strong>Create shipment</strong>
             </nav>
@@ -39,7 +39,7 @@
                     <p class="sub">Fill in the recipient and delivery details, then submit. The backend creates the tracking number and the shipment waits for the transporter to receive it.</p>
                 </div>
                 <div class="actions">
-                    <a class="btn" href="senderList.html">Back to shipment list</a>
+                    <a class="btn" href="senderList.jsp">Back to shipment list</a>
                 </div>
             </div>
 
@@ -113,7 +113,7 @@
 
                             <div class="form-actions">
                                 <button class="btn btn-primary" type="submit">Submit and create shipment</button>
-                                <a class="btn" href="senderList.html">Cancel</a>
+                                <a class="btn" href="senderList.jsp">Cancel</a>
                                 <span class="muted small">The shipment becomes "Awaiting receipt"; it can be sorted once it has been received.</span>
                             </div>
                         </form>

@@ -13,7 +13,7 @@
     <main class="auth-main">
         <div class="auth-card">
 
-            <a class="auth-brand" href="login.html">
+            <a class="auth-brand" href="login.jsp">
                 <span class="brand-mark">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 9.5 12 4l9 5.5v9L12 21l-9-2.5v-9Z"></path>
@@ -27,7 +27,6 @@
             </a>
 
             <h2>Sign in</h2>
-            <p class="lead">Choose your role and sign in — you will land on the matching workspace. Customers can track a shipment below without signing in.</p>
 
             <!-- Backend hook-up: this form POSTs to /login with role / account / password.
                  For now js/login.js redirects by role so the demo works;
@@ -35,29 +34,8 @@
             <form method="post" action="/login" id="loginForm" data-validate>
 
                 <div class="field">
-                    <label>Sign in as <span class="req">*</span></label>
-                    <div class="role-pick">
-                        <label>
-                            <input type="radio" name="role" value="A" checked>
-                            <span>
-                                <strong>Supplier</strong>
-                                <small>Create shipments and follow them</small>
-                            </span>
-                        </label>
-                        <label>
-                            <input type="radio" name="role" value="B">
-                            <span>
-                                <strong>Transporter</strong>
-                                <small>Receive, sort and dispatch batches</small>
-                            </span>
-                        </label>
-                    </div>
-                </div>
-
-                <div class="field">
                     <label for="account">Account <span class="req">*</span></label>
-                    <input class="input" id="account" name="account" type="text" required autocomplete="username" autofocus placeholder="test acc 001 / test acc 002">
-                    <p class="muted small" style="margin:6px 0 0">Supplier: test acc 001 · Transporter: test acc 002</p>
+                    <input class="input" id="account" name="account" type="text" required autocomplete="username" autofocus placeholder="Enter your username">
                 </div>
 
                 <div class="field">
@@ -69,8 +47,11 @@
                     <button class="btn btn-primary" type="submit">Sign in</button>
                 </div>
             </form>
+            <div class="register" action="/register">
+                <a href="register.jsp"><button class="btn btn-primary">Sign up</button></a>
+            </div>
 
-            <p class="alt"><a href="forgot-password.html">Forgot password?</a></p>
+            <p class="alt"><a href="forgot-password.jsp">Forgot password?</a></p>
 
             <!-- Customer area: no sign-in, track by number -->
             <section class="guest-box">
@@ -80,8 +61,7 @@
                     </svg>
                     Customer tracking (no sign-in)
                 </h3>
-                <p>No account needed. Enter a tracking number to see the delivery status, and sign for it online once delivered.</p>
-                <form method="get" action="track.html" class="row">
+                <form method="get" action="/track" class="row">
                     <input class="input" name="no" type="text" placeholder="e.g. HK202611170001" aria-label="Tracking no.">
                     <button class="btn btn-primary" type="submit">Search</button>
                 </form>
@@ -90,6 +70,5 @@
         </div>
     </main>
 </div>
-<script src="js/login.js"></script>
 </body>
 </html>

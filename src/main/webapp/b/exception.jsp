@@ -19,7 +19,7 @@
             </button>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="dashboard.html">Warehouse Console</a>
+                <a href="dashboard.jsp">Warehouse Console</a>
                 <span class="sep">/</span>
                 <strong>Report exception</strong>
                     </nav>
@@ -40,7 +40,7 @@
         <span class="chip">
             <span class="dot" style="background:#ef4444"></span>
             <strong>0</strong> open</span>
-        <a class="btn" href="../forgot-password.html">Account problem?</a>
+        <a class="btn" href="../forgot-password.jsp">Account problem?</a>
     </div>
 </div>
 

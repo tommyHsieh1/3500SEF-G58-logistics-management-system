@@ -19,9 +19,9 @@
             </button>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="dashboard.html">Warehouse Console</a>
+                <a href="dashboard.jsp">Warehouse Console</a>
                 <span class="sep">/</span>
-                <a href="batch.html">Batches and dispatch</a>
+                <a href="batch.jsp">Batches and dispatch</a>
                         <span class="sep">/</span>
                         <strong>Batches / Dispatch</strong>
                     </nav>
@@ -39,7 +39,7 @@
         <p class="sub">A new batch starts as "Awaiting dispatch". Check the driver and the shipments, then dispatch — every shipment in the batch becomes "Out for delivery".</p>
     </div>
     <div class="actions">
-        <a class="btn" href="sort.html">
+        <a class="btn" href="sort.jsp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 5v14M5 12h14"></path>
             </svg>
@@ -51,10 +51,10 @@
 <div class="card">
     <div class="card-head" style="gap:16px;flex-wrap:wrap">
         <div class="tabs">
-            <a class="is-active" href="batch.html?status=ALL">All <span class="count">0</span></a>
-            <a class="" href="batch.html?status=OPEN">Awaiting dispatch <span class="count">0</span></a>
-            <a class="" href="batch.html?status=DISPATCHED">Out for delivery <span class="count">0</span></a>
-            <a class="" href="batch.html?status=DONE">Completed <span class="count">0</span></a>
+            <a class="is-active" href="batch.jsp?status=ALL">All <span class="count">0</span></a>
+            <a class="" href="batch.jsp?status=OPEN">Awaiting dispatch <span class="count">0</span></a>
+            <a class="" href="batch.jsp?status=DISPATCHED">Out for delivery <span class="count">0</span></a>
+            <a class="" href="batch.jsp?status=DONE">Completed <span class="count">0</span></a>
         </div>
         <div class="right muted small"><strong class="strong">0</strong> batches</div>
     </div>
