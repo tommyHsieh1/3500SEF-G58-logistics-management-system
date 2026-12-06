@@ -18,8 +18,7 @@
     "use strict";
 
     /* ==== Editable text ============================================== */
-    var BRAND = "Placeholder";        // brand name, top left
-    var BRAND_SUB = "WMS Console";    // small line under the brand
+    var BRAND = "WMS Console";        // brand name, top left
     var ACCOUNT_A = "test acc 001";   // account shown for the supplier role
     var ACCOUNT_B = "test acc 002";   // account shown for the transporter role
     var LOGIN_PAGE = "login.jsp";    // where "Sign out" goes (shared page, BASE is prepended)
