@@ -129,13 +129,6 @@
                             <li><strong>Address</strong> Include street, number, floor and flat. A street name alone usually causes a failed delivery.</li>
                             <li>Once a shipment is received, the supplier can no longer edit it — contact customer service instead.</li>
                         </ul>
-
-                        <div class="callout tip" style="margin-top:16px">
-                            <strong>Tracking number comes from the backend</strong>
-                            <p class="small" style="margin:6px 0 0">
-                                On success the backend writes the record and redirects to the shipment list. Format is defined by the backend (e.g. HK + date + serial).
-                            </p>
-                        </div>
                     </div>
                 </div>
             </div>
