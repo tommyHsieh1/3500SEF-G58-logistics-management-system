@@ -34,7 +34,6 @@ public class Login extends HttpServlet {
 
                 HttpSession session = request.getSession();
                 session.setAttribute("userBean", userBean);
-
                 response.sendRedirect("/b/dashboard.jsp");
             }else{
                 request.setAttribute("msg", "login Failed");

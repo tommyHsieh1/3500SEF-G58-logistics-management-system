@@ -46,7 +46,7 @@
                     <button class="btn btn-primary" type="submit">Sign in</button>
                 </div>
             </form>
-            <div class="register" action="/register">
+            <div class="actions" action="/register">
                 <a href="register.jsp"><button class="btn btn-primary">Sign up</button></a>
             </div>
 

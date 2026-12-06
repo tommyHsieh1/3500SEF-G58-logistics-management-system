@@ -34,12 +34,12 @@
 
     /* ==== Menu: transporter (role B) ================================= */
     var NAV_B = [
-        { page: "dashboard", href: "dashboard.jsp", label: "Dashboard", icon: "dashboard" },
-        { page: "inbound", href: "inbound.jsp", label: "Inbound list", icon: "inbound" },
-        { page: "receive", href: "receive.jsp", label: "Receive shipment", icon: "receive" },
-        { page: "sort", href: "sort.jsp", label: "Sorting", icon: "sort" },
-        { page: "batch", href: "batch.jsp", label: "Batches / Dispatch", icon: "batch" },
-        { page: "exception", href: "exception.jsp", label: "Report exception", icon: "exception" }
+        { page: "dashboard", href: "/b/dashboard.jsp", label: "Dashboard", icon: "dashboard" },
+        { page: "inbound", href: "/b/inbound.jsp", label: "Inbound list", icon: "inbound" },
+        { page: "receive", href: "/b/receive.jsp", label: "Receive shipment", icon: "receive" },
+        { page: "sort", href: "/b/sort.jsp", label: "Sorting", icon: "sort" },
+        { page: "batch", href: "/b/batch.jsp", label: "Batches / Dispatch", icon: "batch" },
+        { page: "exception", href: "/b/exception.jsp", label: "Report exception", icon: "exception" }
     ];
     var NAV_B_TITLE = "Warehouse";
 

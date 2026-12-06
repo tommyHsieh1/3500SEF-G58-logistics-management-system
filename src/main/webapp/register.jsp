@@ -36,16 +36,16 @@
                     <label>Sign up as <span class="req">*</span></label>
                     <div class="role-pick">
                         <label>
-                            <input type="radio" name="role" value="employee" checked>
+                            <input type="radio" name="role" value="customer" checked>
                             <span>
-                                <strong>Employeer</strong>
+                                <strong>Customer</strong>
                                 <small>Create shipments and follow them</small>
                             </span>
                         </label>
                         <label>
-                            <input type="radio" name="role" value="customer">
+                            <input type="radio" name="role" value="employee">
                             <span>
-                                <strong>Customer</strong>
+                                <strong>Employee</strong>
                                 <small>Receive, sort and dispatch batches</small>
                             </span>
                         </label>
