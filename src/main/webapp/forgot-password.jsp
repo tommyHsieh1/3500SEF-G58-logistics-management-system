@@ -12,7 +12,7 @@
     <main class="auth-main">
         <div class="auth-card">
 
-            <a class="auth-brand" href="login.html">
+            <a class="auth-brand" href="login.jsp">
                 <span class="brand-mark">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 9.5 12 4l9 5.5v9L12 21l-9-2.5v-9Z"></path>
@@ -20,8 +20,7 @@
                     </svg>
                 </span>
                 <span class="brand-text">
-                    <strong>Placeholder</strong>
-                    <span>WMS Console</span>
+                    <strong>WMS Console</strong>
                 </span>
             </a>
 
@@ -88,7 +87,7 @@
                     </div>
                     <div class="actions">
                         <button class="btn btn-primary" type="submit">Reset password</button>
-                        <a class="btn btn-ghost" href="login.html">Cancel</a>
+                        <a class="btn btn-ghost" href="login.jsp">Cancel</a>
                     </div>
                 </form>
             </section>
@@ -101,12 +100,12 @@
                     <div>Password reset. Sign in with your new password.</div>
                 </div>
                 <div class="actions">
-                    <a class="btn btn-primary" href="login.html">Back to sign in</a>
+                    <a class="btn btn-primary" href="login.jsp">Back to sign in</a>
                 </div>
             </div>
 
             <p class="alt" style="margin-top:22px">
-                Remembered it? <a href="login.html">Back to sign in</a>
+                Remembered it? <a href="login.jsp">Back to sign in</a>
             </p>
         </div>
     </main>

@@ -12,7 +12,7 @@
     <div class="main">
 
         <header class="topbar">
-            <a class="public-brand" href="login.html">
+            <a class="public-brand" href="login.jsp">
                 <span class="brand-mark">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M3 9.5 12 4l9 5.5v9L12 21l-9-2.5v-9Z"></path>
@@ -20,20 +20,19 @@
                     </svg>
                 </span>
                 <span>
-                    <strong>Placeholder</strong>
-                    <span class="sub">WMS CONSOLE</span>
+                    <strong>WMS CONSOLE</strong>
                 </span>
             </a>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="login.html">Home</a>
+                <a href="login.jsp">Home</a>
                 <span class="sep">/</span>
                 <strong>Track shipment</strong>
             </nav>
 
             <div class="topbar-right">
                 <span class="chip"><span class="dot"></span> Public tracking · no sign-in</span>
-                <a class="btn btn-sm" href="login.html">Staff sign in</a>
+                <a class="btn btn-sm" href="login.jsp">Staff sign in</a>
             </div>
         </header>
 
@@ -86,7 +85,18 @@
                 </div>
                 <div class="card-body">
                     <!-- Backend: when the shipment is found, replace the body with the summary and timeline -->
-                    <div class="empty">
+                    <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+                    <c:choose>
+                    <c:when test="${not empty tracking_no}">
+                        <div class="result">
+                            <p>Tracking No: ${tracking_no}</p><p>Status: ${status}</p><p>Ship Date: ${ship_date}</p><p>Delivery date: ${delivery_date}</p>
+                        </div>
+                    </c:when>
+                    <c:when test="${not empty msg}">
+                        <p style="color:red">${msg}</p>
+                    </c:when>
+                    <c:when test="${empty tracking_no}">
+                        <div class="empty">
                         <div class="icon">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M4 7h16v13H4z"></path><path d="M4 7 6.5 4h11L20 7"></path><path d="M9.5 12h5"></path>
@@ -95,6 +105,9 @@
                         <p><strong>Nothing looked up yet</strong></p>
                         <p class="muted small">Once you look up a number, the summary (recipient, pieces, current status) and the delivery timeline appear here.</p>
                     </div>
+                    </c:when>
+                    </c:choose>
+
 
                     <!--
                         Backend output example (replace the .empty block above with this):
@@ -111,11 +124,10 @@
             <div class="card">
                 <div class="card-head">
                     <h2>Received it? Sign online</h2>
-                    <span class="hint">Signing changes the status to "Delivered"; the backend records it.</span>
                 </div>
                 <div class="card-body">
                     <!-- Backend: POST /track/receive -->
-                    <form method="post" action="/track/receive" data-validate>
+                    <form method="post" action="/track" data-validate>
                         <div class="form-grid">
                             <div class="field">
                                 <label for="signNo">Tracking no. <span class="req">*</span></label>

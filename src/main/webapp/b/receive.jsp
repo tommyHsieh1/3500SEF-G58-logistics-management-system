@@ -19,7 +19,7 @@
             </button>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="dashboard.html">Warehouse Console</a>
+                <a href="dashboard.jsp">Warehouse Console</a>
                 <span class="sep">/</span>
                 <strong>Receive shipment</strong>
                     </nav>
@@ -37,7 +37,7 @@
         <p class="sub">Scan or type the tracking number, check the recipient and piece count, then confirm. The status changes from "Awaiting receipt" to "Received".</p>
     </div>
     <div class="actions">
-        <a class="btn" href="inbound.html">
+        <a class="btn" href="inbound.jsp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 6h16M4 12h16M4 18h10"></path>
             </svg>
@@ -56,7 +56,7 @@
     </h2>
     <p>The cursor is already here: scan the barcode, or type the number and press Enter. Supported format: <span class="mono">HK + 10 digits</span></p>
 
-    <form class="scan-form" id="scanForm" method="get" action="receive.html" autocomplete="off">
+    <form class="scan-form" id="scanForm" method="get" action="receive.jsp" autocomplete="off">
         <div class="scan-input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path>
@@ -122,7 +122,7 @@
                 <h2>Recently received</h2>
                 <span class="hint">Today</span>
                 <div class="right">
-                    <a class="btn btn-sm btn-ghost" href="inbound.html?status=RECEIVED">All</a>
+                    <a class="btn btn-sm btn-ghost" href="inbound.jsp?status=RECEIVED">All</a>
                 </div>
             </div>
             <div class="card-body tight">

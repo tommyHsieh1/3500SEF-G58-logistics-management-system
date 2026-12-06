@@ -19,7 +19,7 @@
             </button>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="dashboard.html">Warehouse Console</a>
+                <a href="dashboard.jsp">Warehouse Console</a>
                 <span class="sep">/</span>
                 <strong>Dashboard</strong>
                     </nav>
@@ -37,13 +37,13 @@
         <p class="sub">Live overview of the warehouse: shipments by status, today's workload and open exceptions.</p>
     </div>
     <div class="actions">
-        <a class="btn" href="inbound.html">
+        <a class="btn" href="inbound.jsp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 5v6h-6"></path>
             </svg>
             Refresh
         </a>
-        <a class="btn btn-primary" href="receive.html">
+        <a class="btn btn-primary" href="receive.jsp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 4v8m0 0 3-3m-3 3-3-3"></path><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>
             </svg>
@@ -200,15 +200,15 @@
                 </div>
             </div>
             <div class="card-foot">
-                <a class="btn btn-sm" href="batch.html">Go to batches</a>
-                <a class="btn btn-sm btn-ghost" href="exception.html">Log exception</a>
+                <a class="btn btn-sm" href="batch.jsp">Go to batches</a>
+                <a class="btn btn-sm btn-ghost" href="exception.jsp">Log exception</a>
             </div>
         </div>
 
         <div class="card">
             <div class="card-head">
                 <h2>Batches in progress</h2>
-                <div class="right"><a class="btn btn-sm btn-ghost" href="batch.html">All</a></div>
+                <div class="right"><a class="btn btn-sm btn-ghost" href="batch.jsp">All</a></div>
             </div>
             <div class="card-body tight">
                 <table class="table">
@@ -224,7 +224,7 @@
     <div class="card-head">
         <h2>Latest exceptions</h2>
         <span class="hint">Last 5</span>
-        <div class="right"><a class="btn btn-sm btn-ghost" href="exception.html">View all</a></div>
+        <div class="right"><a class="btn btn-sm btn-ghost" href="exception.jsp">View all</a></div>
     </div>
     <div class="card-body flush">
         <div class="table-wrap">

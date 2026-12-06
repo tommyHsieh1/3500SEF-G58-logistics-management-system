@@ -19,7 +19,7 @@
             </button>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="dashboard.html">Warehouse Console</a>
+                <a href="dashboard.jsp">Warehouse Console</a>
                 <span class="sep">/</span>
                 <strong>Inbound list</strong>
                     </nav>
@@ -37,14 +37,14 @@
         <p class="sub">Shipments created by senders arrive in this list. Warehouse staff check the tracking number and piece count, then receive them before sorting.</p>
     </div>
     <div class="actions">
-        <a class="btn" href="receive.html">
+        <a class="btn" href="receive.jsp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 8V5a2 2 0 0 1 2-2h2M18 3h2a2 2 0 0 1 2 2v3M4 16v3a2 2 0 0 0 2 2h2M18 21h2a2 2 0 0 0 2-2v-3"></path>
                 <path d="M4 12h16"></path>
             </svg>
             Scan and receive
         </a>
-        <a class="btn btn-primary" href="sort.html">
+        <a class="btn btn-primary" href="sort.jsp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M4 6h9M4 12h13M4 18h7"></path><path d="m16 15 3 3-3 3"></path>
             </svg>
@@ -56,18 +56,18 @@
 <div class="card" data-selector>
     <div class="card-head" style="gap:16px;flex-wrap:wrap">
         <div class="tabs">
-            <a class="is-active" href="inbound.html?status=ALL&amp;keyword=">
+            <a class="is-active" href="inbound.jsp?status=ALL&amp;keyword=">
                 All <span class="count">0</span>
             </a>
-            <a class="" href="inbound.html?status=PENDING&amp;keyword=">
+            <a class="" href="inbound.jsp?status=PENDING&amp;keyword=">
                 Awaiting receipt <span class="count">0</span>
             </a>
-            <a class="" href="inbound.html?status=RECEIVED&amp;keyword=">
+            <a class="" href="inbound.jsp?status=RECEIVED&amp;keyword=">
                 Received <span class="count">0</span>
             </a>
         </div>
 
-        <form class="toolbar right" method="get" action="inbound.html">
+        <form class="toolbar right" method="get" action="inbound.jsp">
             <input type="hidden" name="status" value="ALL">
             <div class="search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -89,7 +89,7 @@
                 </svg>
                 Receive selected
             </button>
-            <a class="btn btn-sm btn-ghost" href="sort.html">Add to sorting</a>
+            <a class="btn btn-sm btn-ghost" href="sort.jsp">Add to sorting</a>
         </div>
     </div>
 
@@ -122,7 +122,7 @@
             <div class="card-foot">
                 <span class="muted small">Page <strong class="strong">1</strong> / 1</span>
                 <div class="pager">
-                    <span class="info">0 records</span><a class="is-disabled" href="inbound.html?status=ALL&amp;keyword=&amp;page=0">Previous</a><span class="is-current">1</span><a class="is-disabled" href="inbound.html?status=ALL&amp;keyword=&amp;page=2">Next</a></div>
+                    <span class="info">0 records</span><a class="is-disabled" href="inbound.jsp?status=ALL&amp;keyword=&amp;page=0">Previous</a><span class="is-current">1</span><a class="is-disabled" href="inbound.jsp?status=ALL&amp;keyword=&amp;page=2">Next</a></div>
             </div>
         </div>
 

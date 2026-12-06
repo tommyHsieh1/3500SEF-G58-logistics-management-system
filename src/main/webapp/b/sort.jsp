@@ -19,7 +19,7 @@
             </button>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="dashboard.html">Warehouse Console</a>
+                <a href="dashboard.jsp">Warehouse Console</a>
                 <span class="sep">/</span>
                 <strong>Sorting</strong>
                     </nav>
@@ -37,7 +37,7 @@
         <p class="sub">Tick the received shipments and fill in the delivery details on the right to create a batch. A batch is dispatched together, so group by district or route.</p>
     </div>
     <div class="actions">
-        <a class="btn" href="batch.html">
+        <a class="btn" href="batch.jsp">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 7.5h11v9H3z"></path><path d="M14 10.5h3.6L21 14v2.5h-7"></path>
                 <circle cx="7" cy="18.5" r="1.8"></circle><circle cx="17" cy="18.5" r="1.8"></circle>
@@ -178,7 +178,7 @@
                     <button class="btn btn-primary" type="submit" data-requires-selection disabled>
                         Create batch and mark as sorted
                     </button>
-                    <a class="btn" href="sort.html">Clear</a>
+                    <a class="btn" href="sort.jsp">Clear</a>
                 </div>
 
                 </form>

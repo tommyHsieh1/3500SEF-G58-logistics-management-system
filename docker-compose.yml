@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./logistics_db.sql:/docker-entrypoint-initdb.d/logistics_db.sql
+  
+  tomcat:
+    image: tomcat:10.1
+    environment:
+      DB_NAME: jdbc:mysql://db:3306/logistics_db
+      DB_USER: root
+      DB_PASSWORD: root
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./target/logistics-management-system-1.0-SNAPSHOT.war:/usr/local/tomcat/webapps/ROOT.war

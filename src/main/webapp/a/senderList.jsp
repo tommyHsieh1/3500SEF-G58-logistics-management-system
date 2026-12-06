@@ -19,7 +19,7 @@
             </button>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="senderList.html">Supplier Console</a>
+                <a href="senderList.jsp">Supplier Console</a>
                 <span class="sep">/</span>
                 <strong>My shipments</strong>
             </nav>
@@ -37,13 +37,13 @@
                     <p class="sub">Only shipments you created as a supplier are listed. Once the transporter receives them, the backend moves the status on.</p>
                 </div>
                 <div class="actions">
-                    <a class="btn" href="../track.html">
+                    <a class="btn" href="../track.jsp">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path>
                         </svg>
                         Public tracking
                     </a>
-                    <a class="btn btn-primary" href="createCargo.html">
+                    <a class="btn btn-primary" href="createCargo.jsp">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 5v14M5 12h14"></path>
                         </svg>
@@ -55,16 +55,16 @@
             <div class="card">
                 <div class="card-head" style="gap:16px;flex-wrap:wrap">
                     <div class="tabs">
-                        <a class="is-active" href="senderList.html?status=ALL">
+                        <a class="is-active" href="senderList.jsp?status=ALL">
                             All <span class="count">0</span>
                         </a>
-                        <a href="senderList.html?status=PENDING">
+                        <a href="senderList.jsp?status=PENDING">
                             Awaiting receipt <span class="count">0</span>
                         </a>
-                        <a href="senderList.html?status=IN_TRANSIT">
+                        <a href="senderList.jsp?status=IN_TRANSIT">
                             Out for delivery <span class="count">0</span>
                         </a>
-                        <a href="senderList.html?status=DELIVERED">
+                        <a href="senderList.jsp?status=DELIVERED">
                             Delivered <span class="count">0</span>
                         </a>
                     </div>

@@ -4,13 +4,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-import javax.servlet.RequestDispatcher;
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
+import jakarta.servlet.RequestDispatcher;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 import model.User;
 
@@ -21,22 +21,24 @@ public class Login extends HttpServlet {
         String password = request.getParameter("password");
         try{
             Connection con = DBUtil.getConnection();
-            PreparedStatement ps = con.prepareStatement("select UserName from User where UserName=? and PassWord=?");
+            PreparedStatement ps = con.prepareStatement("select UserName from user where UserName=? and Password=?");
             ps.setString(1, user);
             ps.setString(2, password);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
+                PreparedStatement ps2 = con.prepareStatement("update user set last_login_at = NOW() where UserName=?");
+                ps2.setString(1, user);
+                ps2.executeUpdate();
                 User userBean = new User();
                 userBean.setUserID(rs.getString("UserName"));
 
                 HttpSession session = request.getSession();
                 session.setAttribute("userBean", userBean);
 
-                response.sendRedirect("index.jsp");
+                response.sendRedirect("/b/dashboard.jsp");
             }else{
                 request.setAttribute("msg", "login Failed");
-                RequestDispatcher rd =
-                    request.getRequestDispatcher("login.jsp");
+                RequestDispatcher rd = request.getRequestDispatcher("login.jsp");
                 rd.forward(request, response);
             }
         } catch(Exception e){

@@ -18,12 +18,11 @@
     "use strict";
 
     /* ==== Editable text ============================================== */
-    var BRAND = "Placeholder";        // brand name, top left
-    var BRAND_SUB = "WMS Console";    // small line under the brand
+    var BRAND = "WMS Console";        // brand name, top left
     var ACCOUNT_A = "test acc 001";   // account shown for the supplier role
     var ACCOUNT_B = "test acc 002";   // account shown for the transporter role
-    var LOGIN_PAGE = "login.html";    // where "Sign out" goes (shared page, BASE is prepended)
-    var SETTINGS_PAGE = "forgot-password.html";
+    var LOGIN_PAGE = "login.jsp";    // where "Sign out" goes (shared page, BASE is prepended)
+    var SETTINGS_PAGE = "forgot-password.jsp";
 
     /* Pages live in three places:
          /      shared pages (login, track, forgot-password)
@@ -35,20 +34,20 @@
 
     /* ==== Menu: transporter (role B) ================================= */
     var NAV_B = [
-        { page: "dashboard", href: "dashboard.html", label: "Dashboard", icon: "dashboard" },
-        { page: "inbound", href: "inbound.html", label: "Inbound list", icon: "inbound" },
-        { page: "receive", href: "receive.html", label: "Receive shipment", icon: "receive" },
-        { page: "sort", href: "sort.html", label: "Sorting", icon: "sort" },
-        { page: "batch", href: "batch.html", label: "Batches / Dispatch", icon: "batch" },
-        { page: "exception", href: "exception.html", label: "Report exception", icon: "exception" }
+        { page: "dashboard", href: "dashboard.jsp", label: "Dashboard", icon: "dashboard" },
+        { page: "inbound", href: "inbound.jsp", label: "Inbound list", icon: "inbound" },
+        { page: "receive", href: "receive.jsp", label: "Receive shipment", icon: "receive" },
+        { page: "sort", href: "sort.jsp", label: "Sorting", icon: "sort" },
+        { page: "batch", href: "batch.jsp", label: "Batches / Dispatch", icon: "batch" },
+        { page: "exception", href: "exception.jsp", label: "Report exception", icon: "exception" }
     ];
     var NAV_B_TITLE = "Warehouse";
 
     /* ==== Menu: supplier (role A) ==================================== */
     var NAV_A = [
-        { page: "senderList", href: "senderList.html", label: "My shipments", icon: "list" },
-        { page: "createCargo", href: "createCargo.html", label: "Create shipment", icon: "plus" },
-        { page: "track", href: "track.html", label: "Public tracking", icon: "search", shared: true }
+        { page: "senderList", href: "senderList.jsp", label: "My shipments", icon: "list" },
+        { page: "createCargo", href: "createCargo.jsp", label: "Create shipment", icon: "plus" },
+        { page: "track", href: "track.jsp", label: "Public tracking", icon: "search", shared: true }
     ];
     var NAV_A_TITLE = "Supplier";
 
@@ -120,7 +119,7 @@
         var account = role === "A" ? ACCOUNT_A : ACCOUNT_B;
 
         host.innerHTML =
-            '\n    <a class="brand" href="' + (role === "A" ? "senderList.html" : "dashboard.html") + '">' +
+            '\n    <a class="brand" href="' + (role === "A" ? "senderList.jsp" : "dashboard.jsp") + '">' +
             '\n        <span class="brand-mark">' + svg("brand") + "</span>" +
             '\n        <span class="brand-text">' +
             "\n            <strong>" + BRAND + "</strong>" +
