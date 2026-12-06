@@ -20,8 +20,7 @@
                     </svg>
                 </span>
                 <span class="brand-text">
-                    <strong>Placeholder</strong>
-                    <span>WMS Console</span>
+                    <strong>WMS Console</strong>
                 </span>
             </a>
 
