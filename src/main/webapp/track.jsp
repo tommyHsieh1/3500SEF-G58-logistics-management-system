@@ -20,8 +20,7 @@
                     </svg>
                 </span>
                 <span>
-                    <strong>Placeholder</strong>
-                    <span class="sub">WMS CONSOLE</span>
+                    <strong>WMS CONSOLE</strong>
                 </span>
             </a>
 
