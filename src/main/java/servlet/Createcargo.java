@@ -39,8 +39,8 @@ public class Createcargo extends HttpServlet{
             rs.next();
             String sp_id = rs.getString("supplier_id");
             String sendername = rs.getString("supplier_name");
-            PreparedStatement ps = con.prepareStatement("INSERT INTO shipment (supplier_id, sender_name, receiver_name, receiver_phone, dest_city, address, pieces, weight_kg, note, tracking_no)"
-                                                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+            PreparedStatement ps = con.prepareStatement("INSERT INTO shipment (supplier_id, sender_name, receiver_name, receiver_phone, dest_city, address, pieces, weight_kg, note, tracking_no, ship_date)"
+                                                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())");
             ps.setInt(1, Integer.parseInt(sp_id));
             ps.setString(2, sendername);
             ps.setString(3, receiver_name);

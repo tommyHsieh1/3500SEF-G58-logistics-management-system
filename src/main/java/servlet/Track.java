@@ -20,8 +20,6 @@ import model.Tracking;
 @WebServlet("/track")
 public class Track extends HttpServlet{
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException{
-        request.setCharacterEncoding("UTF-8");
-        response.setContentType("text/html;charset=UTF-8");
         String tid = request.getParameter("no");
         try{
             Connection con = DBUtil.getConnection();
@@ -29,7 +27,6 @@ public class Track extends HttpServlet{
             ps.setString(1, tid);
             ResultSet rs = ps.executeQuery();
             if(rs.next()){
-                response.getWriter().println(rs.getString("sender_name"));
                 Timestamp deliveryDate = rs.getTimestamp("delivery_date");
                 Timestamp shipDate = rs.getTimestamp("ship_date");
                 Timestamp receivedAt = rs.getTimestamp("received_at");
@@ -48,6 +45,7 @@ public class Track extends HttpServlet{
                 request.setAttribute("note",rs.getString("note"));
                 request.setAttribute("status", rs.getString("status"));
                 request.setAttribute("senderName", rs.getString("sender_name"));
+                request.setAttribute("signedBy", rs.getString("signed_by"));
                 request.setAttribute("signNote", rs.getString("sign_note"));
                 RequestDispatcher rd = request.getRequestDispatcher("track.jsp");
                 rd.forward(request, response);

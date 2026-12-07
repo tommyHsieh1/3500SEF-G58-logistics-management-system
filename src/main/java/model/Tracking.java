@@ -1,6 +1,7 @@
 package model;
 
 import java.math.BigDecimal;
+import java.sql.Time;
 import java.time.LocalDateTime;
 
 public class Tracking{
@@ -9,12 +10,14 @@ public class Tracking{
     private int pieces;
     private BigDecimal weightKg;
     private String note;
-    private String signNote;
-    private LocalDateTime signedAt;
-    private LocalDateTime deliveryDate;
-    private LocalDateTime shipDate;
     private String status;
     private String senderName;
+    private String destCity;
+    private String address;
+    private LocalDateTime createdAt;
+    private String receiverName;
+    private String receiverPhone;
+
 
     public Tracking() {
     }
@@ -51,12 +54,12 @@ public class Tracking{
         this.note = note;
     }
 
-    public LocalDateTime getSignedAt() {
-        return signedAt;
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
-    public void setSignedAt(LocalDateTime signedAt) {
-        this.signedAt = signedAt;
+    public void setCreatedAt(LocalDateTime createdAt) {
+        this.createdAt = createdAt;
     }
 
     public String getStatus() {
@@ -75,28 +78,38 @@ public class Tracking{
         this.senderName = senderName;
     }
 
-    public LocalDateTime getDeliverydate() {
-        return deliveryDate;
+
+    public String getDestCity() {
+        return destCity;
     }
 
-    public void setDeliveryDate(LocalDateTime deliveryDate) {
-        this.deliveryDate = deliveryDate;
+    public void setDestCity(String destCity) {
+        this.destCity = destCity;
     }
 
-    public LocalDateTime getShipDate() {
-        return shipDate;
+    public String getAddress() {
+        return address;
     }
 
-    public void setShipDate(LocalDateTime shipDate) {
-        this.shipDate = shipDate;
+    public void setAddress(String address) {
+        this.address = address;
     }
 
-    public String getSignNote() {
-        return signNote;
+    public String getReceiverName() {
+        return receiverName;
     }
 
-    public void setSignNote(String signNote) {
-        this.signNote = signNote;
+    public void setReceiverName(String receiverName) {
+        this.receiverName = receiverName;
     }
+
+    public String getReceiverPhone() {
+        return receiverPhone;
+    }
+
+    public void setReceiverPhone(String receiverPhone) {
+        this.receiverPhone = receiverPhone;
+    }
+
 
 }

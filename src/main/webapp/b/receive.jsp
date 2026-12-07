@@ -1,3 +1,5 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:import url="/showreceive" />
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,7 +58,7 @@
     </h2>
     <p>The cursor is already here: scan the barcode, or type the number and press Enter. Supported format: <span class="mono">HK + 10 digits</span></p>
 
-    <form class="scan-form" id="scanForm" method="get" action="receive.jsp" autocomplete="off">
+    <form class="scan-form" id="scanForm" method="get" action="/track" autocomplete="off">
         <div class="scan-input-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path>
@@ -87,7 +89,7 @@
         <h2>Receive shipment</h2>
         <span class="hint">The backend loads the shipment once you scan or type a tracking number</span>
     </div>
-    <form method="post" action="/b/receive" data-validate>
+    <form method="post" action="/receive" data-validate>
         <div class="card-body">
             <input type="hidden" name="action" value="RECEIVE_ONE">
             <div class="form-grid">
@@ -115,7 +117,8 @@
 </div></div>
 
         </div>
-
+    <c:choose>
+    <c:when test="${not empty receives}">
     <div>
         <div class="card">
             <div class="card-head">
@@ -125,13 +128,45 @@
                     <a class="btn btn-sm btn-ghost" href="inbound.jsp?status=RECEIVED">All</a>
                 </div>
             </div>
+
             <div class="card-body tight">
+                <div class="table-wrap">
                 <table class="table">
-                            <tbody>
-                            <tr><td colspan="3" class="center muted small" style="padding:26px">No data yet</td></tr></tbody>
+                    <thead>
+                    <tr>
+                        <th>Tracking no.</th>
+                        <th>Last even</th>
+                        <th>Status</th>
+                        <th class="center" style="width:120px">Note</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        <c:forEach var="receive" items="${receives}">
+                            <tr>
+                                <td>${receive.trackingNo}</td>
+                                <td>${receive.eventAt}</td>
+                                <td>${receive.status}</td>
+                                <td>${receive.remark}</td>
+                            </tr>
+                        </c:forEach>
+                        </tbody>
                         </table>
                     </div>
-        </div>
+                    </div>
+                    </div>
+                    </c:when>
+                    <c:otherwise>
+                        <div class="card-body tight">
+                            <div class="table-wrap">
+                            <table class="table">
+                            <tbody>
+                            <tr><td colspan="4" class="center muted small" style="padding:26px">No data yet</td></tr></tbody>
+                        </table>
+                    </div>
+                    </div>
+                </div>
+                    </c:otherwise>
+            </c:choose>
 
         <div class="card">
             <div class="card-head"><h2>Receiving checklist</h2></div>

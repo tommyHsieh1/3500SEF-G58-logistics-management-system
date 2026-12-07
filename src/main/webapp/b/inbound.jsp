@@ -1,3 +1,5 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:import url="/inbound" />
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,7 +59,7 @@
     <div class="card-head" style="gap:16px;flex-wrap:wrap">
         <div class="tabs">
             <a class="is-active" href="inbound.jsp?status=ALL&amp;keyword=">
-                All <span class="count">0</span>
+                All <span class="count">${shipmentCount}</span>
             </a>
             <a class="" href="inbound.jsp?status=PENDING&amp;keyword=">
                 Awaiting receipt <span class="count">0</span>
@@ -67,7 +69,7 @@
             </a>
         </div>
 
-        <form class="toolbar right" method="get" action="inbound.jsp">
+        <form class="toolbar right" method="get" action="/inbound">
             <input type="hidden" name="status" value="ALL">
             <div class="search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -96,7 +98,9 @@
     <form id="bulkReceiveForm" method="post" action="/b/receive">
         <input type="hidden" name="action" value="BULK_RECEIVE">
     </form>
-
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+    <c:choose>
+    <c:when test="${not empty tracks}">
     <div class="table-wrap">
                 <table class="table">
                     <thead>
@@ -106,18 +110,43 @@
                         </th>
                         <th>Tracking no.</th>
                         <th>Sender</th>
-                        <th>Recipient / Phone</th>
+                        <th>Recipient</th>
+                        <th>Phone</th>
                         <th>Delivery address</th>
                         <th class="center">Pieces</th>
                         <th>Created</th>
                         <th>Status</th>
-                        <th class="center" style="width:120px">Actions</th>
+                        <th class="center" style="width:120px">Note</th>
                     </tr>
                     </thead>
                     <tbody>
-                    <tr><td colspan="9" class="center muted small" style="padding:26px">No data yet</td></tr></tbody>
-                </table>
-            </div>
+                        <c:forEach var="track" items="${tracks}">
+                            <tr>
+                                <th class="center" style="width:42px">
+                                <input type="checkbox" class="cb" data-select aria-label="Select">
+                                <td>${track.trackingNumber}</td>
+                                <td>${track.senderName}</td>
+                                <td>${track.receiverName}</td>
+                                <td>${track.receiverPhone}</td>
+                                <td>${track.destCity}, ${track.address}</td>
+                                <td>${track.pieces}</td>
+                                <td>${track.createdAt}</td>
+                                <td>${track.status}</td>
+                                <td>${track.note}</td>
+                            </tr>
+                        </c:forEach>
+                        </tbody>
+                        </table>
+                    </div>
+                    </c:when>
+                    <c:otherwise>
+                        <div class="table-wrap">
+                                <table class="table">
+                        <tbody><tr><td colspan="9" class="center muted small" style="padding:26px">No data yet</td></tr></tbody>
+                        </table>
+                        </div>
+                    </c:otherwise>
+                </c:choose>
 
             <div class="card-foot">
                 <span class="muted small">Page <strong class="strong">1</strong> / 1</span>

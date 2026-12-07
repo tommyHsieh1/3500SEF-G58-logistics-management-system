@@ -221,9 +221,9 @@ SELECT s.tracking_no, s.supplier_id, s.status, s.sender_name, s.receiver_name, s
 FROM shipment s;
 
 CREATE VIEW v_shipment_track AS
-SELECT e.tracking_no, e.event_at, e.status, e.location, e.remark, s.sender_name, s.signed_by, s.sign_note, 
+SELECT s.tracking_no, e.event_at, s.status, e.location, e.remark, s.sender_name, s.signed_by, s.sign_note, 
        s.note, s.received_at, s.ship_date, s.delivery_date, s.weight_kg, s.pieces, s.receiver_name,
        emp.emp_name AS operator_name
-FROM shipment_event e
-JOIN shipment s ON s.tracking_no = e.tracking_no
+FROM shipment s
+LEFT JOIN shipment_event e ON s.tracking_no = e.tracking_no
          LEFT JOIN transporter emp ON emp.transporter_id = e.operator_id;
