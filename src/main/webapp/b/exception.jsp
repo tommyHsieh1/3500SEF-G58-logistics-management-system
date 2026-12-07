@@ -50,7 +50,7 @@
             <h2>New exception record</h2>
             <span class="hint">Customer service is notified once submitted</span>
         </div>
-        <form class="card-body" method="post" action="/b/exception" enctype="multipart/form-data" data-validate>
+        <form class="card-body" method="post" action="/exception" enctype="multipart/form-data" data-validate>
             <input type="hidden" name="action" value="CREATE">
 
             <div class="form-grid">
