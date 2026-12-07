@@ -1,0 +1,8 @@
+tests\AuthenticationTest.class
+tests\TestSupport.class
+tests\ExceptionReportTest.class
+tests\CustomerShipmentTest.class
+tests\WarehouseTest.class
+tests\SigningAndTrackingTest.class
+tests\PageAvailabilityTest.class
+tests\TestSupport$Resp.class
