@@ -16,6 +16,7 @@ public class CargoBean{
     private LocalDateTime createdAt;
     private String status;
     private String senderName;
+    private int shipmentCount;
 
     public CargoBean() {
     }
@@ -106,5 +107,13 @@ public class CargoBean{
 
     public void setSenderName(String senderName) {
         this.senderName = senderName;
+    }
+
+    public void setShipmentCount(int shipmentCount) {
+        this.shipmentCount = shipmentCount;
+    }
+
+    public int getShipmentCount() {
+        return shipmentCount;
     }
 }

@@ -33,7 +33,7 @@ CREATE TABLE `user` (
 CREATE TABLE transporter (
     transporter_id  INT           AUTO_INCREMENT PRIMARY KEY COMMENT '員工編號',
     user_id      INT           NOT NULL UNIQUE             COMMENT '登入帳號（對應 user）',
-    emp_name     VARCHAR(50)   NOT NULL                    COMMENT '姓名',
+    emp_name     VARCHAR(50)                               COMMENT '姓名',
     job_role     ENUM('admin','supplier_service','warehouse','finance','transport','driver')
                                NOT NULL DEFAULT 'warehouse' COMMENT '職務',
     phone        VARCHAR(20)                                COMMENT '聯絡電話',
@@ -50,14 +50,12 @@ CREATE TABLE transporter (
 CREATE TABLE supplier (
     supplier_id   INT           AUTO_INCREMENT PRIMARY KEY COMMENT '顧客編號',
     user_id       INT           UNIQUE                     COMMENT '登入帳號（訪客可為 NULL）',
-    supplier_name VARCHAR(100)  NOT NULL                   COMMENT '顧客名稱（人名或公司名）',
+    supplier_name VARCHAR(100)                             COMMENT '顧客名稱（人名或公司名）',
     supplier_type ENUM('individual','company')
                                 NOT NULL DEFAULT 'individual' COMMENT '顧客類型',
     phone         VARCHAR(20)                               COMMENT '聯絡電話',
     email         VARCHAR(100)                              COMMENT '電子郵件',
     address       VARCHAR(255)                              COMMENT '預設寄件地址',
-    member_level  ENUM('normal','silver','gold')
-                                NOT NULL DEFAULT 'normal'   COMMENT '會員等級',
     register_date DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '註冊時間',
     CONSTRAINT fk_supplier_user
         FOREIGN KEY (user_id) REFERENCES `user` (user_id)
@@ -180,9 +178,9 @@ INSERT INTO transporter (transporter_id, user_id, emp_name, job_role, phone, ema
 (1, 2, '李嘉欣', 'warehouse', '9123 0002', 'wh@hklogi.example', '2023-06-12', 'active'),
 (2, 3, '黃志強', 'transport', '9123 0003', 'dispatch@hklogi.example', '2024-02-19', 'active');
 
-INSERT INTO supplier (supplier_id, user_id, supplier_name, supplier_type, phone, email, address, member_level, register_date) VALUES
-(1, 1, 'test acc 001', 'individual', '9876 5432', 'ming@example.com', 'Flat A, 8/F, 12 Sai Yeung Choi St, Mong Kok', 'gold', '2026-11-01 09:00:00'),
-(2, 4, '陳小明',       'individual', '9876 1111', 'ming2@example.com', 'Flat 3, 12/F, 700 Nathan Rd, Mong Kok',        'silver', '2026-11-02 11:30:00');
+INSERT INTO supplier (supplier_id, user_id, supplier_name, supplier_type, phone, email, address, register_date) VALUES
+(1, 1, 'test acc 001', 'individual', '9876 5432', 'ming@example.com', 'Flat A, 8/F, 12 Sai Yeung Choi St, Mong Kok',  '2026-11-01 09:00:00'),
+(2, 4, '陳小明',       'individual', '9876 1111', 'ming2@example.com', 'Flat 3, 12/F, 700 Nathan Rd, Mong Kok',        '2026-11-02 11:30:00');
 
 INSERT INTO batch (batch_no, dest_city, driver, vehicle, shipment_count, pieces, planned_dispatch, dispatched_at, status, note, created_by) VALUES
 ('B20261117-01', 'Mong Kok',  'Tai Man Chan',  'KA 1234', 2, 3, '2026-11-17 09:00:00', '2026-11-17 08:30:00', 'DISPATCHED', '急件先送', 2),
@@ -215,14 +213,17 @@ INSERT INTO exception_record (exception_no, tracking_no, type, stage, receiver, 
 
 
 CREATE VIEW v_shipment_list AS
-SELECT s.tracking_no, s.status, s.sender_name, s.receiver_name, s.receiver_phone,
-       s.dest_city, s.address, s.pieces, s.weight_kg, s.created_at, s.received_at,
+SELECT s.tracking_no, s.supplier_id, s.status, s.sender_name, s.receiver_name, s.receiver_phone,
+       s.dest_city, s.address, s.pieces, s.weight_kg, s.created_at, s.received_at, s.note,
        s.batch_no,
-       (SELECT COUNT(*) FROM shipment_event e WHERE e.tracking_no = s.tracking_no) AS event_count
+       (SELECT COUNT(*) FROM shipment_event e WHERE e.tracking_no = s.tracking_no) AS event_count,
+       (SELECT COUNT(*) FROM shipment s2 WHERE s2.supplier_id = s.supplier_id) AS shipment_count
 FROM shipment s;
 
 CREATE VIEW v_shipment_track AS
-SELECT e.tracking_no, e.event_at, e.status, e.location, e.remark,
+SELECT e.tracking_no, e.event_at, e.status, e.location, e.remark, s.sender_name, s.signed_by, s.sign_note, 
+       s.note, s.received_at, s.ship_date, s.delivery_date, s.weight_kg, s.pieces, s.receiver_name,
        emp.emp_name AS operator_name
 FROM shipment_event e
+JOIN shipment s ON s.tracking_no = e.tracking_no
          LEFT JOIN transporter emp ON emp.transporter_id = e.operator_id;

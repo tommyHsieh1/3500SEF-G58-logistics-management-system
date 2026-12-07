@@ -40,6 +40,25 @@ public class Register extends HttpServlet {
                 ps.setString(2, password);
                 ps.setString(3, userType);
                 ps.executeUpdate();
+                PreparedStatement ps2 = con.prepareStatement("select * from user where UserName=? and password =?");
+                ps2.setString(1, user);
+                ps2.setString(2, password);
+                ResultSet rs2 = ps2.executeQuery();
+                rs2.next();
+                String usertype = rs2.getString("user_type");
+                String userid = rs2.getString("user_id");
+                String username = rs2.getString("UserName");
+                if(usertype.equals("transporter")){
+                    PreparedStatement tr = con.prepareStatement("INSERT INTO transporter (user_id, emp_name, hire_date) VALUES(?, ?, NOW())");
+                    tr.setString(1, userid);
+                    tr.setString(2, username);
+                    tr.executeUpdate();
+                } else{
+                    PreparedStatement sp = con.prepareStatement("INSERT INTO supplier (user_id, supplier_name, register_date) VALUES(?, ?, NOW())");
+                    sp.setString(1, userid);
+                    sp.setString(2, username);
+                    sp.executeUpdate();
+                }
                 response.sendRedirect("/login.jsp");
             }
         } catch(Exception e){
