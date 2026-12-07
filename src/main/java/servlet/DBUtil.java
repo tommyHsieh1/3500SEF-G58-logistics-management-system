@@ -13,8 +13,11 @@ public class DBUtil {
         Class.forName(
             "com.mysql.cj.jdbc.Driver");
 
+        String url = dbname + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&useUnicode=true&characterEncoding=UTF-8";
+
+        System.out.println(url);
         return DriverManager.getConnection(
-            dbname + "?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC",
+            url,
             dbuser,
             dbpassword);
     }

@@ -51,7 +51,7 @@
                     </div>
                     <div class="card-body">
                         <!-- Backend: POST /cargo/create -->
-                        <form method="post" action="/cargo/create" data-validate>
+                        <form method="post" action="/createcargo" data-validate>
                             <div class="form-grid">
                                 <div class="field">
                                     <label for="receiverName">Recipient name <span class="req">*</span></label>

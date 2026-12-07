@@ -89,7 +89,34 @@
                     <c:choose>
                     <c:when test="${not empty tracking_no}">
                         <div class="result">
-                            <p>Tracking No: ${tracking_no}</p><p>Status: ${status}</p><p>Ship Date: ${ship_date}</p><p>Delivery date: ${delivery_date}</p>
+                            <table class="table">
+                                <thead>
+                                <tr>
+                                    <th>Tracking No</th>
+                                    <th>Status</th>
+                                    <th>weight_kg</th>
+                                    <th>pieces</th>
+                                    <th>Ship Date</th>
+                                    <th>Delivery date</th>
+                                    <th>received_at</th>
+                                    <th>sender_name</th>
+                                    <th>signed by</th>
+                                    <th>sign_note</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                    <td>${tracking_no}</td>>
+                                    <td>${status}</td>
+                                    <td>${weightKg}</td>
+                                    <td>${pieces}</td>
+                                    <td>${shipDate}</td>
+                                    <td>${deliveryDate}</td>
+                                    <td>${receivedAt}</td>
+                                    <td>${senderName}</td>
+                                    <td>${signedBy}</td>
+                                    <td>${signNote}</td>
+                                </tbody>
+                            </table>
                         </div>
                     </c:when>
                     <c:when test="${not empty msg}">
@@ -127,7 +154,7 @@
                 </div>
                 <div class="card-body">
                     <!-- Backend: POST /track/receive -->
-                    <form method="post" action="/track" data-validate>
+                    <form method="post" action="/signed" data-validate>
                         <div class="form-grid">
                             <div class="field">
                                 <label for="signNo">Tracking no. <span class="req">*</span></label>

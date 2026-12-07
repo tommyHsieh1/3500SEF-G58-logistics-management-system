@@ -1,3 +1,5 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:import url="/senderlist" />
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,7 +21,7 @@
             </button>
 
             <nav class="crumbs" aria-label="Breadcrumb">
-                <a href="senderList.jsp">Supplier Console</a>
+                <a href="/senderlist">Supplier Console</a>
                 <span class="sep">/</span>
                 <strong>My shipments</strong>
             </nav>
@@ -34,7 +36,6 @@
             <div class="page-head">
                 <div>
                     <h1>My shipments</h1>
-                    <p class="sub">Only shipments you created as a supplier are listed. Once the transporter receives them, the backend moves the status on.</p>
                 </div>
                 <div class="actions">
                     <a class="btn" href="../track.jsp">
@@ -51,26 +52,24 @@
                     </a>
                 </div>
             </div>
-
             <div class="card">
                 <div class="card-head" style="gap:16px;flex-wrap:wrap">
                     <div class="tabs">
-                        <a class="is-active" href="senderList.jsp?status=ALL">
-                            All <span class="count">0</span>
+                        <a class="is-active" href="/senderlist">
+                            All <span class="count">${shipmentCount}</span>
                         </a>
-                        <a href="senderList.jsp?status=PENDING">
+                        <a href="/senderlist?status=PENDING">
                             Awaiting receipt <span class="count">0</span>
                         </a>
-                        <a href="senderList.jsp?status=IN_TRANSIT">
+                        <a href="/senderlist?status=IN_TRANSIT">
                             Out for delivery <span class="count">0</span>
                         </a>
-                        <a href="senderList.jsp?status=DELIVERED">
+                        <a href="/senderlist?status=DELIVERED">
                             Delivered <span class="count">0</span>
                         </a>
                     </div>
                     <div class="right">
-                        <!-- Backend: GET /cargo?status=&keyword= -->
-                        <form class="search" method="get" action="/cargo">
+                        <form class="search" method="get" action="/senderlist">
                             <input type="hidden" name="status" value="ALL">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path>
@@ -80,28 +79,53 @@
                         </form>
                     </div>
                 </div>
-
-                <div class="table-wrap">
-                    <table class="table">
-                        <thead>
-                            <tr>
-                                <th>Tracking no.</th>
-                                <th>Recipient / Phone</th>
-                                <th>Delivery address</th>
-                                <th class="center">Pieces</th>
-                                <th>Created</th>
-                                <th>Status</th>
-                                <th class="center">Actions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Backend: one <tr> per row … -->
-                            <tr>
-                                <td colspan="7" class="center muted small" style="padding:26px">No data yet</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+            <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+                <c:choose>
+                    <c:when test="${not empty shipments}">
+                        <div class="table-wrap">
+                            <table class="table" href="/senderlist">
+                                <thead>
+                                    <tr>
+                                        <th>Tracking no.</th>
+                                        <th>Recipient</th>
+                                        <th>Phone</th>
+                                        <th>Delivery address</th>
+                                        <th class="center">Pieces</th>
+                                        <th>Created</th>
+                                        <th>Status</th>
+                                        <th class="center">Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <c:forEach var="shipment" items="${shipments}">
+                                    <tr>
+                                        <td>${shipment.trackingNumber}</td>
+                                        <td>${shipment.receiverName}</td>
+                                        <td>${shipment.receiverPhone}</td>
+                                        <td>${shipment.destCity}, ${shipment.address}</td>
+                                        <td>${shipment.pieces}</td>
+                                        <td>${shipment.createdAt}</td>
+                                        <td>${shipment.status}</td>
+                                        <td>${shipment.note}</td>
+                                    </tr>
+                                </c:forEach>
+                            </tbody>
+                            </table>
+                        </div>
+                    </c:when>
+                            <c:otherwise>
+                            <div class="card">
+                                <div class="table-wrap">
+                                    <table class="table" href="/senderlist">
+                                        <tbody>
+                                        <tr>
+                                            <td colspan="7" class="center muted small" style="padding:26px">No data yet</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                    </div>
+                            </c:otherwise>
+                </c:choose>
 
                 <div class="card-foot">
                     <div class="pager">
